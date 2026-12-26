@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Cédric Store — Style. Vision. Impact. Lunettes masque noires, réservation ouverte au Burkina Faso.">
+  <title>Cédric Store — STYLE. VISION. IMPACT.</title>
+  <style>
+    :root {
+      --bg:#080808; --panel:#111; --panel2:#171717; --white:#f5f5f5;
+      --silver:#b8b8b8; --muted:#888; --line:#292929; --accent:#e4e4e4;
+      --max:1120px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--white); font-family:Arial,Helvetica,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    button, input, select { font:inherit; }
+    .wrap { width:min(100% - 36px,var(--max)); margin:auto; }
+    header { padding:20px 0; border-bottom:1px solid var(--line); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { font-weight:900; letter-spacing:.12em; font-size:17px; }
+    .brand span { color:var(--silver); }
+    .nav-link { color:var(--silver); font-size:13px; }
+    .hero { padding:64px 0 42px; text-align:center; }
+    .eyebrow { color:var(--silver); text-transform:uppercase; letter-spacing:.32em; font-size:11px; }
+    h1 { margin:18px 0 8px; font-family:Impact,"Arial Narrow",sans-serif; font-stretch:condensed;
+      font-size:clamp(54px,13vw,124px); line-height:.88; letter-spacing:-.035em; font-weight:900; }
+    .tagline { color:#c9c9c9; letter-spacing:.34em; font-size:clamp(10px,2vw,14px); font-weight:700; }
+    .hero-note { margin:25px auto 0; max-width:560px; color:var(--muted); line-height:1.6; font-size:14px; }
+    .pill { display:inline-block; margin-top:24px; padding:9px 14px; border:1px solid #555; border-radius:99px;
+      color:#eee; text-transform:uppercase; letter-spacing:.12em; font-size:10px; }
+    .product-section { padding:28px 0 70px; }
+    .product { display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; }
+    .visual { min-height:390px; background:radial-gradient(ellipse at center,#282828 0,#151515 48%,#0c0c0c 78%);
+      border:1px solid var(--line); border-radius:18px; display:flex; align-items:center; justify-content:center;
+      overflow:hidden; position:relative; }
+    .visual img { width:100%; height:100%; max-height:480px; object-fit:contain; display:block; }
+    .image-placeholder { text-align:center; color:#aaa; padding:30px; }
+    .image-placeholder .glasses { font-size:76px; line-height:1; filter:grayscale(1); }
+    .image-placeholder p { font-size:12px; line-height:1.6; color:#777; }
+    .info .kicker { color:var(--silver); text-transform:uppercase; letter-spacing:.2em; font-size:10px; }
+    h2 { margin:12px 0; font-size:clamp(28px,5vw,42px); letter-spacing:-.04em; }
+    .desc { color:#aaa; line-height:1.7; font-size:14px; max-width:500px; }
+    .price-row { display:flex; align-items:baseline; gap:12px; margin:24px 0 8px; }
+    .price { font-size:36px; font-weight:900; letter-spacing:-.04em; }
+    .old-price { color:#777; text-decoration:line-through; font-size:17px; }
+    .currency { color:#aaa; font-size:12px; }
+    .limited { display:inline-flex; align-items:center; gap:8px; color:#ddd; font-size:11px; margin:12px 0 20px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#d7d7d7; box-shadow:0 0 10px #aaa; }
+    .features { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:20px 0 26px; }
+    .feature { padding:13px; border:1px solid var(--line); border-radius:10px; color:#c7c7c7; font-size:12px; }
+    .feature strong { display:block; color:#fff; font-size:13px; margin-bottom:5px; }
+    .specs { color:#888; font-size:12px; line-height:1.8; border-top:1px solid var(--line); padding-top:14px; }
+    .order { padding:24px; background:var(--panel); border:1px solid var(--line); border-radius:16px; margin-top:30px; }
+    .order h3 { margin:0 0 18px; font-size:18px; }
+    .field { margin-bottom:14px; }
+    label { display:block; color:#aaa; font-size:11px; margin-bottom:7px; letter-spacing:.04em; }
+    input, select { width:100%; background:#080808; border:1px solid #333; color:#fff; border-radius:9px; padding:13px 12px; outline:none; }
+    input:focus,select:focus { border-color:#aaa; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .total { display:flex; justify-content:space-between; align-items:center; padding:14px 0 18px; border-top:1px solid var(--line); margin-top:8px; }
+    .total span:first-child { color:#aaa; font-size:13px; }
+    .total strong { font-size:20px; }
+    .btn { display:flex; width:100%; justify-content:center; align-items:center; border:0; border-radius:9px; padding:15px 18px;
+      background:#f1f1f1; color:#090909; font-weight:900; letter-spacing:.04em; cursor:pointer; transition:.2s; }
+    .btn:hover { background:#c9c9c9; transform:translateY(-1px); }
+    .btn.secondary { background:transparent; color:#eee; border:1px solid #555; margin-top:10px; }
+    .smallprint { color:#777; font-size:10px; line-height:1.6; margin:13px 0 0; }
+    .trust { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:23px 0; }
+    .trust-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; text-align:center; }
+    .trust strong { display:block; font-size:12px; margin-bottom:5px; }
+    .trust span { color:#777; font-size:10px; }
+    footer { padding:28px 0 36px; color:#777; font-size:11px; text-align:center; line-height:1.8; }
+    footer strong { color:#ddd; letter-spacing:.12em; }
+    @media(max-width:760px) {
+      .wrap { width:min(100% - 28px,var(--max)); }
+      .hero { padding:54px 0 34px; }
+      .product { grid-template-columns:1fr; gap:26px; }
+      .visual { min-height:270px; }
+      .info { padding:0 2px; }
+      .order { padding:19px; }
+      .trust-grid { grid-template-columns:1fr; gap:20px; }
+      .nav-link { font-size:11px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">CÉDRIC <span>STORE</span></a>
+      <a class="nav-link" href="#commander">RÉSERVER / COMMANDER ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow">L'attitude commence ici</div>
+      <h1>BIENTÔT<br>DISPO</h1>
+      <div class="tagline">STYLE. VISION. IMPACT.</div>
+      <p class="hero-note">Une nouvelle vision du style. Découvrez notre sélection et réservez votre pièce avant épuisement du stock.</p>
+      <span class="pill">Réservation ouverte · Quantité limitée</span>
+    </section>
+
+    <section class="product-section wrap" id="collection">
+      <div class="product">
+        <div class="visual" id="productVisual">
+          <img src="images/lunettes-masque-noires.jpg" alt="Lunettes masque noires Cédric Store"
+               onerror="this.style.display='none';document.getElementById('imagePlaceholder').style.display='block';">
+          <div class="image-placeholder" id="imagePlaceholder" style="display:none">
+            <div class="glasses">◉━━━━◉</div>
+            <strong>VOTRE PHOTO PRODUIT</strong>
+            <p>Ajoutez votre image dans le dossier <b>images</b><br>avec le nom : lunettes-masque-noires.jpg</p>
+          </div>
+        </div>
+
+        <div class="info">
+          <div class="kicker">La pièce du moment · CS / 001</div>
+          <h2>Lunettes masque<br>noires</h2>
+          <p class="desc">Une vision large, un style unique et une finition premium. Pensées pour affirmer votre look tout en restant résistantes et légères.</p>
+          <div class="price-row">
+            <span class="price" data-price-display>7 000</span>
+            <span class="currency">F CFA</span>
+            <span class="old-price">10 000 F</span>
+          </div>
+          <div class="limited"><span class="dot"></span> Offre spéciale · Stock limité</div>
+          <div class="features">
+            <div class="feature"><strong>VISION LARGE</strong>Champ de vision ample</div>
+            <div class="feature"><strong>LOOK PREMIUM</strong>Style affirmé et unique</div>
+            <div class="feature"><strong>RÉSISTANTES</strong>Conçues pour durer</div>
+            <div class="feature"><strong>ULTRA LÉGÈRES</strong>Confort au quotidien</div>
+          </div>
+          <div class="specs">
+            <strong style="color:#ccc">Dimensions</strong><br>
+            Largeur : 14,4 cm · Hauteur : 7,3 cm · Branches : 11,7 cm
+          </div>
+
+          <form class="order" id="commander">
+            <h3>Réserver votre paire</h3>
+            <div class="field">
+              <label for="customerName">VOTRE NOM</label>
+              <input id="customerName" name="name" type="text" placeholder="Entrez votre nom" autocomplete="name" required>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="quantity">QUANTITÉ</label>
+                <input id="quantity" name="quantity" type="number" min="1" max="99" value="1" required>
+              </div>
+              <div class="field">
+                <label for="orderType">TYPE</label>
+                <select id="orderType" name="orderType">
+                  <option value="Réserver">Réserver</option>
+                  <option value="Commander">Commander</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="payment">MOYEN DE PAIEMENT</label>
+              <select id="payment" name="payment" required>
+                <option value="Orange Money">Orange Money</option>
+                <option value="Moov Money">Moov Money</option>
+              </select>
+            </div>
+            <div class="total">
+              <span>TOTAL ESTIMÉ</span>
+              <strong id="total">7 000 F CFA</strong>
+            </div>
+            <button class="btn" type="submit">CONTINUER SUR WHATSAPP ↗</button>
+            <p class="smallprint">Le numéro de paiement vous sera confirmé sur WhatsApp. Ne communiquez jamais votre code secret ou code PIN Mobile Money.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="wrap trust-grid">
+        <div><strong>PAIEMENT SÉCURISÉ</strong><span>Confirmation du numéro sur WhatsApp</span></div>
+        <div><strong>CONTACT DIRECT</strong><span>Échange simple avec Cédric Store</span></div>
+        <div><strong>AU BURKINA FASO</strong><span>Prix affichés en francs CFA</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>CÉDRIC STORE</strong><br>
+      STYLE. VISION. IMPACT.<br>
+      <a href="https://wa.me/22605433512?text=Bonjour%20C%C3%A9dric%20Store%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" rel="noopener">Nous contacter sur WhatsApp</a><br><br>
+      © <span id="year"></span> Cédric Store · Burkina Faso
+    </div>
+  </footer>
+
+  <script>
+    // Catalogue facile à enrichir : ajoutez un objet par produit dans ce tableau.
+    // Le prix du premier produit est utilisé pour le formulaire de commande actuel.
+    const products = [
+      { id: "CS-001", name: "Lunettes masque noires", price: 7000, image: "images/lunettes-masque-noires.jpg" }
+    ];
+
+    const WHATSAPP_NUMBER = "22605433512";
+    const unitPrice = products[0].price;
+    const quantityInput = document.getElementById("quantity");
+    const totalOutput = document.getElementById("total");
+
+    const formatCFA = value => new Intl.NumberFormat("fr-FR").format(value) + " F CFA";
+
+    function updateTotal() {
+      let quantity = parseInt(quantityInput.value, 10);
+      if (!Number.isFinite(quantity) || quantity < 1) quantity = 1;
+      if (quantity > 99) quantity = 99;
+      quantityInput.value = quantity;
+      totalOutput.textContent = formatCFA(quantity * unitPrice);
+    }
+
+    quantityInput.addEventListener("input", updateTotal);
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("commander").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const quantity = Math.max(1, Math.min(99, parseInt(quantityInput.value, 10) || 1));
+      const orderType = document.getElementById("orderType").value;
+      const payment = document.getElementById("payment").value;
+      if (!name) {
+        document.getElementById("customerName").focus();
+        return;
+      }
+
+      const total = quantity * unitPrice;
+      const message = [
+        "Bonjour Cédric Store !",
+        "",
+        "Je souhaite " + orderType.toLowerCase() + " :",
+        "Produit : " + products[0].name,
+        "Référence : " + products[0].id,
+        "Quantité : " + quantity,
+        "Prix unitaire : " + formatCFA(unitPrice),
+        "Total : " + formatCFA(total),
+        "Nom : " + name,
+        "Paiement souhaité : " + payment,
+        "",
+        "Merci de me confirmer la disponibilité et le numéro de paiement officiel."
+      ].join("\\n");
+
+      const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+      window.open(whatsappUrl, "_blank", "noopener");
+    });
+
+    updateTotal();
+  </script>
+</body>
+</html>
